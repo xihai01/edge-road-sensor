@@ -1,0 +1,5 @@
+[core]
+    remote = storage
+['remote "storage"']
+    url = s3://edge-road-sensor-dvc/dvc
+    endpointurl = https://d3a476758be92a3f87b15a2fde9bb6fb.r2.cloudflarestorage.com
