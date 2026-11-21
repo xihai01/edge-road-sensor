@@ -14,4 +14,6 @@ mlflow.db
 *.mov
 *.mkv
 .DS_Store
+CLAUDE.mddata/interim/
+notes.md
 CLAUDE.md
