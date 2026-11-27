@@ -1,0 +1,9 @@
+coco:
+  car: 0
+  bus: 1
+  truck: 2
+ua_detrac:
+  car: 0
+  van: 0      # light vehicle -> Car (open item in the EDA report)
+  bus: 1
+  others: 2   # mostly trucks (74 tracks)
