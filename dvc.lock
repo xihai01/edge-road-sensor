@@ -1,0 +1,194 @@
+schema: '2.0'
+stages:
+  rdd2022_hashes:
+    cmd: python src/find_rdd2022_dupes.py
+    deps:
+    - path: data/raw/rdd2022
+      hash: md5
+      md5: 19d1f5d23160d77810d45d37cb0a279f.dir
+      size: 13832475984
+      nfiles: 85806
+    - path: src/find_rdd2022_dupes.py
+      hash: md5
+      md5: 6fb47535e82d500d4ceee5f3a673a8c8
+      size: 2273
+    outs:
+    - path: data/interim/rdd2022_images.csv
+      hash: md5
+      md5: 9231c25e729106575e35fe3169f8e7f8
+      size: 3490950
+  rdd2022_split:
+    cmd: python src/split_rdd2022.py 10
+    deps:
+    - path: data/interim/rdd2022_images.csv
+      hash: md5
+      md5: 9231c25e729106575e35fe3169f8e7f8
+      size: 3490950
+    - path: src/split_rdd2022.py
+      hash: md5
+      md5: ef05b5d73ea2a72c44f31692cb6ac815
+      size: 1805
+    params:
+      params.yaml:
+        rdd2022.near_dup_threshold: 10
+    outs:
+    - path: configs/rdd2022_split.csv
+      hash: md5
+      md5: b76a047e400cceb21be6d1466ce117d5
+      size: 1613800
+  crack500_split:
+    cmd: python src/split_crack500.py 30
+    deps:
+    - path: data/raw/crack500
+      hash: md5
+      md5: 385a0f2dd4bd50973197abe7b33e852a.dir
+      size: 2727314528
+      nfiles: 7440
+    - path: src/split_crack500.py
+      hash: md5
+      md5: af8291f7cac1b9daa5d9460749a408f8
+      size: 1661
+    params:
+      params.yaml:
+        crack500.burst_gap_s: 30
+    outs:
+    - path: configs/crack500_split.csv
+      hash: md5
+      md5: 2bd9c8e1b0408556c0f7ea8a2ebb769f
+      size: 11375
+  convert_defects:
+    cmd: python src/convert_defects.py
+    deps:
+    - path: configs/crack500_split.csv
+      hash: md5
+      md5: 2bd9c8e1b0408556c0f7ea8a2ebb769f
+      size: 11375
+    - path: configs/rdd2022_class_map.yaml
+      hash: md5
+      md5: edfbf96975fa9c1a52872298409653f0
+      size: 438
+    - path: configs/rdd2022_split.csv
+      hash: md5
+      md5: b76a047e400cceb21be6d1466ce117d5
+      size: 1613800
+    - path: data/raw/crack500
+      hash: md5
+      md5: 385a0f2dd4bd50973197abe7b33e852a.dir
+      size: 2727314528
+      nfiles: 7440
+    - path: data/raw/rdd2022
+      hash: md5
+      md5: 19d1f5d23160d77810d45d37cb0a279f.dir
+      size: 13832475984
+      nfiles: 85806
+    - path: src/convert_defects.py
+      hash: md5
+      md5: fc3ec34fa6cdb3bf304368f7b5fb29b1
+      size: 4726
+    outs:
+    - path: data/processed/defects
+      hash: md5
+      md5: 1278a42cd74437466cb7f5a48f944bb7.dir
+      size: 3553056943
+      nfiles: 78697
+  convert_vehicles:
+    cmd: python src/convert_vehicles.py
+    deps:
+    - path: configs/coco_vehicle_ids_train2017.txt
+      hash: md5
+      md5: e0365682cb88f31b840fe622d10764f1
+      size: 93732
+    - path: configs/coco_vehicle_ids_val2017.txt
+      hash: md5
+      md5: 9fa786b5a66d04e7dab8e7a54aa0c4d1
+      size: 3990
+    - path: configs/vehicle_class_map.yaml
+      hash: md5
+      md5: 7109bb7f7c3587e4a2bd5cd33a98211f
+      size: 172
+    - path: data/raw/coco
+      hash: md5
+      md5: c10777073b516b100417dd144e43d9f2.dir
+      size: 3381590402
+      nfiles: 14361
+    - path: data/raw/ua-detrac
+      hash: md5
+      md5: 27f0e608f9f3678c5aefdfef61268451.dir
+      size: 10248718789
+      nfiles: 140232
+    - path: src/convert_vehicles.py
+      hash: md5
+      md5: cc336f8e826d317190eebfc1f318056b
+      size: 6096
+    outs:
+    - path: configs/coco_split.csv
+      hash: md5
+      md5: 94b2be39b36492c17af11515ca42594d
+      size: 188082
+    - path: configs/ua_detrac_split.csv
+      hash: md5
+      md5: 20cdd7fe39170c8dc434707d0576a649
+      size: 1666
+    - path: data/processed/vehicles
+      hash: md5
+      md5: 85741dc37fdf0ccb15bab0b6deaecbe9.dir
+      size: 2138009429
+      nfiles: 55873
+  eda_defects:
+    cmd: python src/eda_defects.py
+    deps:
+    - path: data/processed/defects
+      hash: md5
+      md5: 1278a42cd74437466cb7f5a48f944bb7.dir
+      size: 3553056943
+      nfiles: 78697
+    - path: src/eda_defects.py
+      hash: md5
+      md5: 7ed736be9cad61d0fa728df8c424dd95
+      size: 4571
+    outs:
+    - path: data/interim/eda_boxes.csv
+      hash: md5
+      md5: 8df7bd4c240919156ef16ff27aa9bfd1
+      size: 6712729
+    - path: data/interim/eda_images.csv
+      hash: md5
+      md5: 67f636ca13506abf3e93a29ba06888f7
+      size: 2672787
+    - path: docs/eda/figures/box_centres.png
+      hash: md5
+      md5: b74019d1d76717b0228da2178299a079
+      size: 43994
+    - path: docs/eda/figures/box_sizes.png
+      hash: md5
+      md5: c422add2d40bfa1beec01016605d71b0
+      size: 34479
+    - path: docs/eda/figures/brightness.png
+      hash: md5
+      md5: 2c38d8b32d34bf5efb555465fb081115
+      size: 35982
+    - path: docs/eda/figures/class_balance.png
+      hash: md5
+      md5: aa3b100db3d2a7baa5a8f5df6e6f337d
+      size: 38813
+  eda_vehicles:
+    cmd: python src/eda_vehicles.py
+    deps:
+    - path: data/processed/vehicles
+      hash: md5
+      md5: 85741dc37fdf0ccb15bab0b6deaecbe9.dir
+      size: 2138009429
+      nfiles: 55873
+    - path: src/eda_vehicles.py
+      hash: md5
+      md5: fe7152979f2090fe6a2d324c00a7fbe9
+      size: 2578
+    outs:
+    - path: docs/eda/figures/vehicle_box_centres.png
+      hash: md5
+      md5: 6d5e01b3be025046a445cd73f05e59ac
+      size: 44407
+    - path: docs/eda/figures/vehicle_box_sizes.png
+      hash: md5
+      md5: 6abf87929329f0b59d23b398ff814f18
+      size: 40157
