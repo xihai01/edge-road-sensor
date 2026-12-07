@@ -83,13 +83,13 @@ stages:
       nfiles: 85806
     - path: src/convert_defects.py
       hash: md5
-      md5: fc3ec34fa6cdb3bf304368f7b5fb29b1
-      size: 4726
+      md5: 3898a7a9ee76de32f3f0c75622e6a828
+      size: 4924
     outs:
     - path: data/processed/defects
       hash: md5
-      md5: 1278a42cd74437466cb7f5a48f944bb7.dir
-      size: 3553056943
+      md5: b627563875ecaf599571ea796d082f01.dir
+      size: 3553056978
       nfiles: 78697
   convert_vehicles:
     cmd: python src/convert_vehicles.py
@@ -139,8 +139,8 @@ stages:
     deps:
     - path: data/processed/defects
       hash: md5
-      md5: 1278a42cd74437466cb7f5a48f944bb7.dir
-      size: 3553056943
+      md5: b627563875ecaf599571ea796d082f01.dir
+      size: 3553056978
       nfiles: 78697
     - path: src/eda_defects.py
       hash: md5
@@ -149,28 +149,28 @@ stages:
     outs:
     - path: data/interim/eda_boxes.csv
       hash: md5
-      md5: 8df7bd4c240919156ef16ff27aa9bfd1
-      size: 6712729
+      md5: 757dce906306d6480eca37099f1ec771
+      size: 6711277
     - path: data/interim/eda_images.csv
       hash: md5
-      md5: 67f636ca13506abf3e93a29ba06888f7
-      size: 2672787
+      md5: f3e9589b5f18d4ca143a8a55bc11e582
+      size: 2672471
     - path: docs/eda/figures/box_centres.png
       hash: md5
-      md5: b74019d1d76717b0228da2178299a079
-      size: 43994
+      md5: 745e93fce78a3b79f8f40bd53fe64500
+      size: 43998
     - path: docs/eda/figures/box_sizes.png
       hash: md5
-      md5: c422add2d40bfa1beec01016605d71b0
-      size: 34479
+      md5: 4305df337b7a305d266f39f78621dde3
+      size: 34472
     - path: docs/eda/figures/brightness.png
       hash: md5
-      md5: 2c38d8b32d34bf5efb555465fb081115
-      size: 35982
+      md5: 37fae30a132ca0c3b41a134a89ddb010
+      size: 35988
     - path: docs/eda/figures/class_balance.png
       hash: md5
-      md5: aa3b100db3d2a7baa5a8f5df6e6f337d
-      size: 38813
+      md5: b7fe293869d16e07a89f2035ff3b373d
+      size: 38815
   eda_vehicles:
     cmd: python src/eda_vehicles.py
     deps:

@@ -4,7 +4,7 @@ import numpy as np, cv2, yaml
 import xml.etree.ElementTree as ET
 from PIL import Image
 
-OUT, MAX_SIDE = "data/processed", 640
+OUT, MAX_SIDE = "data/processed/defects", 640
 C500_MIN_AREA = 50   # px: smaller crack fragments are specks
 C500_SEG = 160       # px: max length of one box along a sparse crack
 C500_FILL = 0.15     # components filling less of their box than this get segmented
@@ -81,8 +81,13 @@ if __name__ == "__main__":
             for p in glob.glob(f"{root}/*/train/**/*.jpg", recursive=True) if keep(p)}
     rdd_jobs = [(x, imgs[os.path.splitext(os.path.basename(x))[0]])
                 for x in sorted(glob.glob(f"{root}/*/train/**/*.xml", recursive=True)) if keep(x)]
-    c500_jobs = [(m[:-4] + ".jpg", m) for split in ("traincrop", "valcrop", "testcrop")
-                 for m in sorted(glob.glob(f"data/raw/crack500/CRACK500/{split}/*.png"))]
+    seen, c500_jobs = set(), []
+    for split in ("traincrop", "valcrop", "testcrop"):
+        for m in sorted(glob.glob(f"data/raw/crack500/CRACK500/{split}/*.png")):
+            name = os.path.basename(m)
+            if name not in seen:          # 4 crops appear in two official folders
+                seen.add(name)
+                c500_jobs.append((m[:-4] + ".jpg", m))
 
     with Pool() as pool:
         rows = pool.map(rdd, rdd_jobs, chunksize=32) + pool.map(c500, c500_jobs, chunksize=32)
