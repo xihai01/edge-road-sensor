@@ -6,7 +6,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from PIL import Image
 
-P, FIG = "data/processed", "docs/eda/figures"
+P, FIG = "data/processed/defects", "docs/eda/figures"
 NAMES = {3: "Pothole", 4: "Crack"}
 
 def group_of(f, src):

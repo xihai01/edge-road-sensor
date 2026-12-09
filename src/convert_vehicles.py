@@ -4,7 +4,7 @@ from multiprocessing import Pool
 import yaml
 from PIL import Image, ImageDraw
 
-OUT, MAX_SIDE, STEP, SEED, VAL_FRAC = "data/processed", 640, 10, 42, 0.15
+OUT, MAX_SIDE, STEP, SEED, VAL_FRAC = "data/processed/vehicles", 640, 10, 42, 0.15
 COCO, DETRAC = "data/raw/coco", "data/raw/ua-detrac"
 cmap = yaml.safe_load(open("configs/vehicle_class_map.yaml"))
 

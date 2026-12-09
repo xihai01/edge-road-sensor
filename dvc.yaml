@@ -1,0 +1,86 @@
+stages:
+  rdd2022_hashes:
+    cmd: python src/find_rdd2022_dupes.py
+    deps:
+      - src/find_rdd2022_dupes.py
+      - data/raw/rdd2022
+    outs:
+      - data/interim/rdd2022_images.csv
+
+  rdd2022_split:
+    cmd: python src/split_rdd2022.py ${rdd2022.near_dup_threshold}
+    deps:
+      - src/split_rdd2022.py
+      - data/interim/rdd2022_images.csv
+    params:
+      - rdd2022.near_dup_threshold
+    outs:
+      - configs/rdd2022_split.csv:
+          cache: false
+
+  crack500_split:
+    cmd: python src/split_crack500.py ${crack500.burst_gap_s}
+    deps:
+      - src/split_crack500.py
+      - data/raw/crack500
+    params:
+      - crack500.burst_gap_s
+    outs:
+      - configs/crack500_split.csv:
+          cache: false
+
+  convert_defects:
+    cmd: python src/convert_defects.py
+    deps:
+      - src/convert_defects.py
+      - data/raw/rdd2022
+      - data/raw/crack500
+      - configs/rdd2022_class_map.yaml
+      - configs/rdd2022_split.csv
+      - configs/crack500_split.csv
+    outs:
+      - data/processed/defects
+
+  convert_vehicles:
+    cmd: python src/convert_vehicles.py
+    deps:
+      - src/convert_vehicles.py
+      - data/raw/coco
+      - data/raw/ua-detrac
+      - configs/vehicle_class_map.yaml
+      - configs/coco_vehicle_ids_train2017.txt
+      - configs/coco_vehicle_ids_val2017.txt
+    outs:
+      - data/processed/vehicles
+      - configs/coco_split.csv:
+          cache: false
+      - configs/ua_detrac_split.csv:
+          cache: false
+
+  eda_defects:
+    cmd: python src/eda_defects.py
+    deps:
+      - src/eda_defects.py
+      - data/processed/defects
+    outs:
+      - data/interim/eda_images.csv
+      - data/interim/eda_boxes.csv
+      - docs/eda/figures/class_balance.png:
+          cache: false
+      - docs/eda/figures/box_sizes.png:
+          cache: false
+      - docs/eda/figures/box_centres.png:
+          cache: false
+      - docs/eda/figures/brightness.png:
+          cache: false
+
+  eda_vehicles:
+    cmd: python src/eda_vehicles.py
+    deps:
+      - src/eda_vehicles.py
+      - data/processed/vehicles
+    outs:
+      - docs/eda/figures/vehicle_box_sizes.png:
+          cache: false
+      - docs/eda/figures/vehicle_box_centres.png:
+          cache: false

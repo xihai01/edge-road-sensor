@@ -6,7 +6,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from PIL import Image
 
-P, FIG = "data/processed", "docs/eda/figures"
+P, FIG = "data/processed/vehicles", "docs/eda/figures"
 NAMES = {0: "Car", 1: "Bus", 2: "Truck"}
 
 def load(row):

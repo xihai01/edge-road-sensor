@@ -1,0 +1,4 @@
+rdd2022:
+  near_dup_threshold: 10
+crack500:
+  burst_gap_s: 30

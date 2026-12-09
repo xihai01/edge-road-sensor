@@ -4,7 +4,7 @@ from PIL import Image, ImageDraw
 prefix = sys.argv[1]                       # e.g. c500_ or rdd_
 random.seed(int(sys.argv[2]) if len(sys.argv) > 2 else 0)
 COL = {0: "blue", 1: "orange", 2: "purple", 3: "red", 4: "lime"}
-paths = random.sample(glob.glob(f"data/processed/images/*/{prefix}*.jpg"), 12)
+paths = random.sample(glob.glob(f"data/processed/*/images/*/{prefix}*.jpg"), 12)
 sheet = Image.new("RGB", (1600, 1200), "white")
 for k, p in enumerate(paths):
     im = Image.open(p).convert("RGB")
