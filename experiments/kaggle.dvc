@@ -1,0 +1,6 @@
+outs:
+- md5: 98efb4be6a96e9cdade4223aed575101.dir
+  size: 99079781
+  nfiles: 125
+  hash: md5
+  path: kaggle
