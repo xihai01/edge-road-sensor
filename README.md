@@ -19,3 +19,4 @@ Defects: ```mlflow ui --backend-store-uri sqlite:///experiments/kaggle/2026-12-1
 
 Vehicles: ```mlflow ui --backend-store-uri sqlite:///experiments/kaggle/2026-12-10_vehicles_y8n_640/mlflow.db --port 5003```
 
+`docs/reports` contains the ARP, EDA and progress reports.
